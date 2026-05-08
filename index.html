@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cité Colibri — Le Concept</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RESET & VARIABLES
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --vert-fonce: #1e4620;
+  --vert-moyen: #3a6b43;
+  --vert-clair: #7aaa52;
+  --vert-pale: #c8ddb4;
+  --vert-xpale: #eef5e7;
+  --marron: #7A4B22;
+  --marron-clair: #C49A6C;
+  --marron-pale: #f5e9d8;
+  --creme: #faf6ef;
+  --blanc: #ffffff;
+  --texte: #1c2b1e;
+  --texte-doux: #4a5e42;
+  --commune-dark: #3d2910;
+  --commune-mid: #7A4B22;
+  --commune-accent: #C49A6C;
+  --commune-bg: #f7efe3;
+  --etud-dark: #1a3d1b;
+  --etud-mid: #3a6b43;
+  --etud-accent: #7aaa52;
+  --etud-bg: #f2f8ec;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--texte); overflow-x: hidden; }
+
+/* ============================================================
+   PAGE VISIBILITY
+   ============================================================ */
+.page { display: none; }
+.page.active { display: block; }
+
+#page-concept    { background: var(--creme); }
+#page-communes   { background: var(--commune-bg); }
+#page-etudiants  { background: var(--etud-bg); }
+#page-candidature{ background: var(--etud-bg); }
+#page-equipe     { background: var(--creme); }
+
+/* ============================================================
+   NAVIGATION GLOBALE
+   ============================================================ */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(30,70,32,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(122,170,82,0.2);
+}
+.nav-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 64px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 0.7rem;
+  text-decoration: none; cursor: pointer;
+}
+.nav-logo svg { width: 34px; height: 34px; }
+.nav-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem; color: var(--blanc); letter-spacing: 0.03em;
+}
+.nav-tabs {
+  display: flex; align-items: stretch; height: 100%;
+  list-style: none; gap: 0;
+}
+.nav-tabs li { display: flex; }
+.nav-tabs a {
+  display: flex; align-items: center; gap: 0.45rem;
+  padding: 0 1.3rem;
+  color: rgba(200,221,180,0.75);
+  text-decoration: none;
+  font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.09em; text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+  transition: color 0.25s, border-color 0.25s;
+  cursor: pointer;
+}
+.nav-tabs a:hover { color: var(--blanc); }
+.nav-tabs a.active {
+  color: var(--blanc);
+  border-bottom-color: var(--vert-clair);
+}
+.nav-tabs a .tab-icon { font-size: 1rem; }
+.nav-cta { display: flex; align-items: center; }
+.btn-contact {
+  background: var(--vert-clair); color: var(--vert-fonce);
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.55rem 1.3rem; border-radius: 2px;
+  text-decoration: none; cursor: pointer;
+  transition: background 0.25s, transform 0.2s;
+}
+.btn-contact:hover { background: var(--blanc); transform: translateY(-1px); }
+.nav-hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; background: none; border: none; padding: 4px;
+}
+.nav-hamburger span {
+  display: block; width: 22px; height: 2px;
+  background: var(--vert-pale); border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav-mobile-menu {
+  display: none; flex-direction: column;
+  background: rgba(20,55,22,0.99);
+  border-top: 1px solid rgba(122,170,82,0.15);
+  padding: 1rem 2rem 1.5rem; gap: 0.3rem;
+}
+.nav-mobile-menu.open { display: flex; }
+.nav-mobile-menu a {
+  color: var(--vert-pale); text-decoration: none;
+  font-size: 1rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(122,170,82,0.1);
+  transition: color 0.2s; cursor: pointer;
+}
+.nav-mobile-menu a:hover, .nav-mobile-menu a.active { color: var(--blanc); }
+.nav-mobile-menu a:last-child { border-bottom: none; }
+
+/* ============================================================
+   SECTIONS COMMUNES
+   ============================================================ */
+section { padding: 6rem 3rem; }
+.section-wrap { max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--marron); margin-bottom: 0.7rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.section-label::before { content: ''; display: block; width: 24px; height: 1px; background: currentColor; }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.15; margin-bottom: 1.2rem; color: var(--texte);
+}
+.section-title span { color: var(--vert-moyen); }
+.section-intro {
+  font-size: 1.05rem; color: var(--texte-doux); font-weight: 300;
+  line-height: 1.75; max-width: 580px; margin-bottom: 3.5rem;
+}
+
+/* ============================================================
+   SECTION GALERIE — LA CITÉ À PREMIÈRE VUE
+   ============================================================ */
+#galerie-concept { background: var(--marron-pale); position: relative; }
+#galerie-concept::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, var(--vert-fonce), var(--vert-clair), var(--marron));
+}
+
+.galerie-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem;
+}
+
+.galerie-item {
+  border-radius: 8px; overflow: hidden;
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 6px 28px rgba(30,70,32,0.13);
+  cursor: zoom-in;
+}
+
+.galerie-img-static {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.4s ease, filter 0.3s;
+}
+.galerie-img-static:hover { transform: scale(1.03); filter: brightness(0.9); }
+
+/* --- Lightbox --- */
+.galerie-lightbox {
+  display: none; position: fixed; inset: 0; z-index: 9000;
+  background: rgba(10,18,10,0.93);
+  align-items: center; justify-content: center;
+  animation: fadeUp 0.2s ease both;
+}
+.galerie-lightbox.open { display: flex; }
+
+.lightbox-img {
+  max-width: 90vw; max-height: 85vh;
+  border-radius: 4px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+  object-fit: contain;
+  animation: fadeUp 0.25s ease both;
+  transition: opacity 0.12s ease;
+}
+
+.lightbox-close {
+  position: absolute; top: 1.2rem; right: 1.5rem;
+  background: rgba(255,255,255,0.12); color: #fff;
+  border: 1px solid rgba(255,255,255,0.2); border-radius: 50%;
+  width: 40px; height: 40px; font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.22); }
+
+.lightbox-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: rgba(255,255,255,0.1); color: #fff;
+  border: 1px solid rgba(255,255,255,0.18); border-radius: 50%;
+  width: 46px; height: 46px; font-size: 1.3rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s, opacity 0.2s;
+}
+.lightbox-nav:hover { background: rgba(255,255,255,0.22); }
+.lightbox-nav.hidden { opacity: 0; pointer-events: none; }
+.lightbox-prev { left: 1.5rem; }
+.lightbox-next { right: 1.5rem; }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: #141f15; padding: 2.5rem 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(122,170,82,0.12);
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  color: var(--marron-clair); font-size: 1.05rem;
+}
+.footer-tagline { color: rgba(255,255,255,0.28); font-size: 0.76rem; letter-spacing: 0.06em; }
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a {
+  color: rgba(200,221,180,0.45); font-size: 0.8rem; text-decoration: none;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  transition: color 0.2s; cursor: pointer;
+}
+.footer-links a:hover { color: var(--vert-clair); }
+
+/* ============================================================
+   ANIMATIONS & REVEAL
+   ============================================================ */
+@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+@keyframes scrollPulse { 0%,100%{opacity:0.4;transform:scaleY(1);} 50%{opacity:1;transform:scaleY(1.3);} }
+
+.reveal { opacity:0; transform:translateY(26px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.d1 { transition-delay: 0.1s; }
+.reveal.d2 { transition-delay: 0.2s; }
+.reveal.d3 { transition-delay: 0.3s; }
+.reveal.d4 { transition-delay: 0.4s; }
+.reveal.d5 { transition-delay: 0.5s; }
+.reveal.d6 { transition-delay: 0.6s; }
+.reveal.visible { opacity:1; transform:none; }
+
+/* ============================================================
+   PAGE: CONCEPT (index)
+   ============================================================ */
+#page-concept #concept-hero {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 75% 55%, rgba(122,170,82,0.22) 0%, transparent 58%),
+    radial-gradient(ellipse at 15% 85%, rgba(122,75,34,0.18) 0%, transparent 48%),
+    linear-gradient(155deg, #1a3d1b 0%, #2a5c30 45%, #5a3812 100%);
+  display: flex; align-items: center;
+  padding: 8rem 3rem 4rem;
+  position: relative; overflow: hidden;
+}
+#page-concept #concept-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.018'%3E%3Cpath d='M40 0L80 40L40 80L0 40z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-orb { position: absolute; border-radius: 50%; pointer-events: none; }
+.hero-orb-1 { width: 500px; height: 500px; top: -120px; right: -80px; border: 1px solid rgba(122,170,82,0.18); }
+.hero-orb-2 { width: 320px; height: 320px; top: 40px; right: 80px; border: 1px solid rgba(122,170,82,0.12); }
+.hero-orb-3 { width: 180px; height: 180px; top: 150px; right: 220px; background: radial-gradient(circle, rgba(122,170,82,0.08) 0%, transparent 70%); }
+
+#page-concept .hero-content { position: relative; z-index: 2; max-width: 680px; }
+#page-concept .hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(122,170,82,0.2); border: 1px solid rgba(122,170,82,0.5);
+  color: var(--vert-pale); font-size: 0.73rem; letter-spacing: 0.18em;
+  text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 2px;
+  margin-bottom: 1.8rem; animation: fadeUp 0.7s ease both;
+}
+#page-concept .hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3.2rem, 7.5vw, 6rem);
+  color: var(--blanc); line-height: 1.02; margin-bottom: 1.2rem;
+  animation: fadeUp 0.7s 0.12s ease both;
+}
+#page-concept .hero-title em { color: var(--vert-clair); font-style: italic; }
+#page-concept .hero-subtitle {
+  font-size: 1.2rem; color: rgba(255,255,255,0.75);
+  font-weight: 300; line-height: 1.75; max-width: 500px;
+  margin-bottom: 2.8rem; animation: fadeUp 0.7s 0.24s ease both;
+}
+.hero-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.36s ease both; }
+#page-concept .btn-primary {
+  background: var(--marron-clair); color: var(--vert-fonce);
+  font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 1rem 2.2rem;
+  text-decoration: none; border-radius: 2px; cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+#page-concept .btn-primary:hover { background: var(--blanc); transform: translateY(-2px); }
+#page-concept .btn-ghost {
+  color: rgba(255,255,255,0.65); font-size: 0.88rem; font-weight: 400;
+  text-decoration: none; display: flex; align-items: center; gap: 0.4rem;
+  transition: color 0.2s; cursor: pointer;
+}
+#page-concept .btn-ghost::after { content: '↓'; font-size: 1rem; }
+#page-concept .btn-ghost:hover { color: var(--blanc); }
+.hero-scroll-hint {
+  position: absolute; bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  color: rgba(255,255,255,0.4); font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+  animation: fadeUp 0.8s 1s ease both;
+}
+.scroll-bar {
+  width: 1px; height: 38px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.45), transparent);
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+/* Chiffres */
+#chiffres { background: var(--vert-fonce); padding: 4rem 3rem; }
+.chiffres-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+  max-width: 900px; margin: 0 auto;
+  border: 1px solid rgba(122,170,82,0.2); border-radius: 4px; overflow: hidden;
+}
+.chiffre-item {
+  padding: 2.5rem 2rem; text-align: center;
+  border-right: 1px solid rgba(122,170,82,0.15);
+}
+.chiffre-item:last-child { border-right: none; }
+.chiffre-val { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: var(--vert-clair); line-height: 1; margin-bottom: 0.4rem; }
+.chiffre-unit { font-size: 1.5rem; }
+.chiffre-label { font-size: 0.82rem; color: rgba(200,221,180,0.7); letter-spacing: 0.08em; text-transform: uppercase; font-weight: 300; }
+/* Problème */
+#probleme { background: var(--marron-pale); position: relative; }
+#probleme::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(to right, var(--vert-fonce), var(--vert-clair), var(--marron));
+}
+.problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.problem-card {
+  background: var(--blanc); border-radius: 4px; padding: 2.2rem;
+  border-left: 3px solid var(--marron);
+  box-shadow: 0 4px 24px rgba(74,44,10,0.07);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.problem-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(74,44,10,0.13); }
+.problem-card-icon { width: 46px; height: 46px; background: var(--marron-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin-bottom: 1.2rem; }
+.problem-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--texte); margin-bottom: 0.7rem; }
+.problem-card p { font-size: 1rem; color: #6b5040; line-height: 1.7; font-weight: 300; }
+.stat-pill { display: inline-block; background: var(--vert-fonce); color: var(--blanc); font-weight: 700; padding: 0.1em 0.5em; border-radius: 2px; font-size: 0.95em; }
+/* Concept detail */
+#concept-detail { background: #4a7a4c; position: relative; overflow: hidden; }
+#concept-detail::before {
+  content: ''; position: absolute; right: -100px; bottom: -100px; width: 500px; height: 500px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(30,70,32,0.3) 0%, transparent 70%); pointer-events: none;
+}
+#concept-detail .section-label { color: rgba(200,221,180,0.7); }
+#concept-detail .section-title { color: var(--blanc); }
+#concept-detail .section-intro { color: rgba(255,255,255,0.65); }
+.concept-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.concept-card {
+  background: var(--vert-fonce); border: 1px solid rgba(122,170,82,0.2);
+  border-radius: 6px; padding: 2.2rem; position: relative; overflow: hidden;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 20px rgba(20,55,22,0.2);
+}
+.concept-card::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+  background: var(--vert-clair); transform: scaleY(0); transform-origin: top; transition: transform 0.4s ease;
+}
+.concept-card:hover { background: var(--vert-moyen); border-color: var(--vert-clair); }
+.concept-card:hover::after { transform: scaleY(1); }
+.concept-num { font-family: 'Playfair Display', serif; font-size: 3.5rem; color: rgba(255,255,255,0.1); line-height: 1; margin-bottom: 0.6rem; }
+.concept-card h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--vert-clair); margin-bottom: 0.7rem; }
+.concept-card p { font-size: 0.97rem; color: rgba(255,255,255,0.7); line-height: 1.7; font-weight: 300; }
+/* Eco */
+#eco .section-label { color: var(--marron); }
+.eco-layout { display: grid; grid-template-columns: 380px 1fr; gap: 5rem; align-items: center; }
+.eco-illustration { position: relative; }
+.village-svg { width: 100%; border-radius: 8px; background: transparent; }
+.eco-items { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 1rem; }
+.eco-item {
+  display: flex; align-items: flex-start; gap: 1.2rem;
+  padding: 1.2rem 1.4rem; background: var(--vert-xpale); border-radius: 4px;
+  border-left: 3px solid var(--vert-clair); transition: background 0.3s;
+}
+.eco-item:hover { background: var(--vert-pale); }
+.eco-icon { font-size: 1.4rem; min-width: 32px; }
+.eco-item h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--vert-fonce); margin-bottom: 0.25rem; }
+.eco-item p { font-size: 0.92rem; color: var(--texte-doux); line-height: 1.65; font-weight: 300; }
+
+/* ============================================================
+   PAGE: COMMUNES
+   ============================================================ */
+#page-communes #communes-hero {
+  min-height: 90vh;
+  background:
+    radial-gradient(ellipse at 80% 40%, rgba(196,154,108,0.25) 0%, transparent 55%),
+    radial-gradient(ellipse at 10% 90%, rgba(122,170,82,0.15) 0%, transparent 50%),
+    linear-gradient(150deg, #3d2000 0%, #6a3810 40%, #2C5F2D 100%);
+  display: flex; align-items: center;
+  padding: 8rem 3rem 4rem; position: relative; overflow: hidden;
+}
+#page-communes #communes-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpolygon points='50,0 100,50 50,100 0,50'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-arc { position: absolute; border-radius: 50%; pointer-events: none; border: 1px solid rgba(196,154,108,0.2); }
+.hero-arc-1 { width: 600px; height: 600px; top: -200px; right: -100px; }
+.hero-arc-2 { width: 380px; height: 380px; top: -60px; right: 110px; border-color: rgba(196,154,108,0.12); }
+#page-communes .hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(196,154,108,0.2); border: 1px solid rgba(196,154,108,0.5);
+  color: var(--commune-accent); font-size: 0.72rem; letter-spacing: 0.18em;
+  text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 2px;
+  margin-bottom: 1.8rem; animation: fadeUp 0.7s ease both;
+}
+#page-communes .hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6.5vw, 5rem);
+  color: var(--blanc); line-height: 1.05; margin-bottom: 1.2rem;
+  animation: fadeUp 0.7s 0.12s ease both;
+}
+#page-communes .hero-title em { color: var(--commune-accent); font-style: italic; }
+#page-communes .hero-subtitle {
+  font-size: 1.15rem; color: rgba(255,255,255,0.72);
+  font-weight: 300; line-height: 1.78; max-width: 520px;
+  margin-bottom: 2.5rem; animation: fadeUp 0.7s 0.24s ease both;
+}
+.hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.36s ease both; }
+.btn-commune {
+  background: var(--commune-accent); color: var(--commune-dark);
+  font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 1rem 2.2rem;
+  text-decoration: none; border-radius: 2px; cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-commune:hover { background: var(--blanc); transform: translateY(-2px); }
+.btn-outline {
+  border: 1px solid rgba(196,154,108,0.4); color: var(--commune-accent);
+  font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 0.95rem 2rem;
+  text-decoration: none; border-radius: 2px; cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+.btn-outline:hover { border-color: var(--commune-accent); color: var(--blanc); }
+/* Communes: section-label override */
+#page-communes .section-label { color: var(--commune-mid); }
+#page-communes .section-title span { color: var(--commune-mid); }
+/* Atouts */
+#atouts { background: var(--commune-bg); }
+.atouts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.atout-card {
+  background: var(--blanc); border-radius: 6px; padding: 2.2rem; border-top: 3px solid var(--commune-accent);
+  box-shadow: 0 4px 24px rgba(61,41,16,0.06); transition: transform 0.3s, box-shadow 0.3s;
+}
+.atout-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(61,41,16,0.12); }
+.atout-icon { font-size: 2rem; margin-bottom: 1rem; }
+.atout-card h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--commune-dark); margin-bottom: 0.7rem; }
+.atout-card p { font-size: 0.98rem; color: #6b5040; line-height: 1.72; font-weight: 300; }
+/* Garanties */
+#garanties { background: var(--commune-mid); position: relative; overflow: hidden; }
+#garanties::before {
+  content: ''; position: absolute; left: -120px; top: -120px; width: 600px; height: 600px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(196,154,108,0.15) 0%, transparent 70%); pointer-events: none;
+}
+#garanties .section-label { color: var(--commune-accent); }
+#garanties .section-title { color: var(--blanc); }
+#garanties .section-intro { color: rgba(255,255,255,0.6); }
+.garanties-list { display: flex; flex-direction: column; gap: 1px; max-width: 820px; }
+.garantie-row {
+  display: flex; align-items: flex-start; gap: 2rem;
+  background: rgba(0,0,0,0.18); padding: 1.8rem 2rem;
+  border-left: 3px solid transparent; transition: background 0.3s, border-color 0.3s;
+}
+.garantie-row:first-child { border-radius: 6px 6px 0 0; }
+.garantie-row:last-child { border-radius: 0 0 6px 6px; }
+.garantie-row:hover { background: rgba(0,0,0,0.3); border-left-color: var(--commune-accent); }
+.garantie-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: rgba(196,154,108,0.4); line-height: 1; min-width: 48px; }
+.garantie-content h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--commune-accent); margin-bottom: 0.4rem; }
+.garantie-content p { font-size: 0.97rem; color: rgba(255,255,255,0.75); line-height: 1.68; font-weight: 300; }
+/* Modèle */
+#modele { background: var(--creme); }
+.modele-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.modele-text .section-label { color: var(--commune-mid); }
+.modele-visual { background: var(--blanc); border-radius: 8px; padding: 2.5rem; box-shadow: 0 8px 40px rgba(61,41,16,0.1); }
+.modele-visual h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--commune-dark); margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--marron-pale); }
+.modele-step { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #f0e4d0; }
+.modele-step:last-child { border-bottom: none; }
+.step-dot { width: 32px; height: 32px; background: var(--commune-bg); border: 2px solid var(--commune-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--commune-mid); flex-shrink: 0; margin-top: 2px; }
+.modele-step p { font-size: 0.95rem; color: #6b5040; line-height: 1.6; font-weight: 300; }
+.modele-step p strong { color: var(--commune-dark); font-weight: 500; }
+/* Contact */
+#contact { background: var(--vert-fonce); padding: 5rem 3rem; }
+.contact-layout { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 680px; margin: 0 auto; }
+#contact .section-label { color: var(--vert-clair); }
+.contact-subtitle { color: rgba(255,255,255,0.6); font-size: 1.05rem; font-weight: 300; margin-bottom: 3rem; line-height: 1.75; }
+.contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; width: 100%; }
+.contact-card { background: rgba(255,255,255,0.07); border: 1px solid rgba(122,170,82,0.25); border-radius: 6px; padding: 2rem; text-align: left; }
+.contact-name { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--vert-clair); margin-bottom: 1rem; }
+.contact-links { display: flex; flex-direction: column; gap: 0.5rem; }
+.contact-link { display: flex; align-items: center; gap: 0.6rem; color: rgba(255,255,255,0.75); font-size: 0.95rem; text-decoration: none; transition: color 0.2s; }
+.contact-link:hover { color: var(--vert-clair); }
+.contact-link-icon { width: 26px; height: 26px; background: rgba(122,170,82,0.18); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; flex-shrink: 0; }
+
+/* ============================================================
+   PAGE: ÉTUDIANTS
+   ============================================================ */
+#page-etudiants #etudiants-hero {
+  min-height: 92vh;
+  background:
+    radial-gradient(ellipse at 65% 45%, rgba(122,170,82,0.3) 0%, transparent 52%),
+    radial-gradient(ellipse at 15% 80%, rgba(196,154,108,0.15) 0%, transparent 48%),
+    linear-gradient(148deg, #112a12 0%, #1e4620 50%, #2e6035 100%);
+  display: flex; align-items: center;
+  padding: 8rem 3rem 4rem; position: relative; overflow: hidden;
+}
+#page-etudiants #etudiants-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%237aaa52' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.leaf-deco { position: absolute; pointer-events: none; opacity: 0.08; }
+.leaf-deco-1 { right: 5%; top: 15%; font-size: 18rem; transform: rotate(20deg); line-height: 1; }
+.leaf-deco-2 { right: 20%; bottom: 10%; font-size: 8rem; transform: rotate(-30deg); }
+#page-etudiants .hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(122,170,82,0.2); border: 1px solid rgba(122,170,82,0.5);
+  color: var(--vert-pale); font-size: 0.72rem; letter-spacing: 0.18em;
+  text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 2px;
+  margin-bottom: 1.8rem; animation: fadeUp 0.7s ease both;
+}
+#page-etudiants .hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 6.5vw, 5.2rem);
+  color: var(--blanc); line-height: 1.04; margin-bottom: 1.2rem;
+  animation: fadeUp 0.7s 0.12s ease both;
+}
+#page-etudiants .hero-title em { color: var(--etud-accent); font-style: italic; }
+#page-etudiants .hero-subtitle {
+  font-size: 1.15rem; color: rgba(255,255,255,0.72);
+  font-weight: 300; line-height: 1.78; max-width: 500px;
+  margin-bottom: 2.8rem; animation: fadeUp 0.7s 0.24s ease both;
+}
+#page-etudiants .btn-primary {
+  background: var(--etud-accent); color: var(--etud-dark);
+  font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 1rem 2.2rem;
+  text-decoration: none; border-radius: 2px; cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+#page-etudiants .btn-primary:hover { background: var(--blanc); transform: translateY(-2px); }
+#page-etudiants .btn-ghost {
+  border: 1px solid rgba(122,170,82,0.4); color: var(--vert-pale);
+  font-size: 0.85rem; font-weight: 400; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 0.95rem 1.8rem;
+  text-decoration: none; border-radius: 2px; cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+#page-etudiants .btn-ghost:hover { border-color: var(--etud-accent); color: var(--blanc); }
+/* Etudiants: section-label */
+#page-etudiants .section-label { color: var(--etud-mid); }
+#page-etudiants .section-title span { color: var(--etud-mid); }
+/* Tarifs */
+#tarifs { background: var(--blanc); }
+.tarifs-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+.tarif-card { background: var(--etud-bg); border-radius: 8px; border: 1px solid rgba(122,170,82,0.2); overflow: hidden; box-shadow: 0 4px 24px rgba(30,70,32,0.06); transition: transform 0.3s, box-shadow 0.3s; }
+.tarif-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(30,70,32,0.12); }
+.tarif-card-header { background: var(--vert-fonce); padding: 2rem 2rem 1.5rem; border-bottom: 3px solid var(--etud-accent); }
+.tarif-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(200,221,180,0.7); margin-bottom: 0.5rem; }
+.tarif-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--blanc); margin-bottom: 1rem; }
+.tarif-prix { display: flex; align-items: baseline; gap: 0.3rem; }
+.tarif-montant { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--etud-accent); line-height: 1; }
+.tarif-unite { font-size: 0.9rem; color: rgba(255,255,255,0.55); font-weight: 300; }
+.tarif-body { padding: 1.8rem 2rem; }
+.tarif-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+.tarif-features li { display: flex; align-items: flex-start; gap: 0.7rem; font-size: 0.97rem; color: var(--texte-doux); font-weight: 300; line-height: 1.5; }
+.tarif-features li::before { content: '✓'; color: var(--etud-accent); font-weight: 700; font-size: 0.85rem; margin-top: 1px; flex-shrink: 0; }
+.tarif-note { margin-top: 1.5rem; padding: 1rem 1.2rem; background: rgba(122,170,82,0.1); border-radius: 4px; border-left: 3px solid var(--etud-accent); font-size: 0.88rem; color: var(--etud-mid); font-weight: 400; line-height: 1.6; }
+/* Vie */
+#vie { background: var(--etud-bg); }
+.vie-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.vie-card { background: var(--blanc); border-radius: 6px; padding: 2rem; border-bottom: 3px solid transparent; box-shadow: 0 2px 16px rgba(30,70,32,0.06); transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
+.vie-card:hover { border-bottom-color: var(--etud-accent); transform: translateY(-4px); box-shadow: 0 10px 32px rgba(30,70,32,0.1); }
+.vie-icon { font-size: 2rem; margin-bottom: 1rem; }
+.vie-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--texte); margin-bottom: 0.6rem; }
+.vie-card p { font-size: 0.95rem; color: var(--texte-doux); line-height: 1.68; font-weight: 300; }
+/* Bien-être */
+#bienetre { background: var(--vert-fonce); position: relative; overflow: hidden; }
+#bienetre::before { content: ''; position: absolute; right: -80px; bottom: -80px; width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(122,170,82,0.12) 0%, transparent 70%); pointer-events: none; }
+#bienetre .section-label { color: rgba(200,221,180,0.65); }
+#bienetre .section-title { color: var(--blanc); }
+#bienetre .section-intro { color: rgba(255,255,255,0.6); }
+.bienetre-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.bienetre-items { display: flex; flex-direction: column; gap: 1.2rem; }
+.bienetre-item { display: flex; align-items: flex-start; gap: 1.2rem; padding: 1.4rem 1.6rem; background: rgba(255,255,255,0.06); border-radius: 6px; border-left: 3px solid rgba(122,170,82,0.4); transition: background 0.3s, border-color 0.3s; }
+.bienetre-item:hover { background: rgba(255,255,255,0.1); border-left-color: var(--etud-accent); }
+.bienetre-icon { min-width: 46px; height: 46px; background: rgba(122,170,82,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+.bienetre-item h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--vert-pale); margin-bottom: 0.3rem; }
+.bienetre-item p { font-size: 0.94rem; color: rgba(255,255,255,0.65); line-height: 1.65; font-weight: 300; }
+.challenge-box { background: var(--etud-accent); border-radius: 6px; padding: 1.8rem; display: flex; gap: 1rem; align-items: flex-start; }
+.challenge-box-icon { font-size: 1.5rem; }
+.challenge-box h4 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--vert-fonce); margin-bottom: 0.3rem; }
+.challenge-box p { font-size: 0.88rem; color: rgba(30,70,32,0.8); line-height: 1.55; font-weight: 400; }
+/* CTA Candidature */
+#cta-candidature { background: var(--blanc); padding: 5rem 3rem; }
+.cta-candidature-inner {
+  max-width: 900px; margin: 0 auto;
+  background: linear-gradient(135deg, var(--vert-fonce) 0%, #2e5e32 100%);
+  border-radius: 12px; padding: 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 2rem; flex-wrap: wrap; position: relative; overflow: hidden;
+  box-shadow: 0 20px 60px rgba(30,70,32,0.25);
+}
+.cta-candidature-inner::before { content: ''; position: absolute; right: -60px; top: -60px; width: 280px; height: 280px; border-radius: 50%; border: 1px solid rgba(122,170,82,0.2); pointer-events: none; }
+.cta-candidature-inner::after { content: ''; position: absolute; right: 40px; top: 40px; width: 140px; height: 140px; border-radius: 50%; border: 1px solid rgba(122,170,82,0.15); pointer-events: none; }
+.cta-eyebrow { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--etud-accent); margin-bottom: 0.7rem; display: flex; align-items: center; gap: 0.5rem; }
+.cta-eyebrow::before { content: ''; display: block; width: 20px; height: 1px; background: currentColor; }
+.cta-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--blanc); line-height: 1.2; margin-bottom: 0.8rem; }
+.cta-text p { font-size: 1rem; color: rgba(255,255,255,0.65); font-weight: 300; line-height: 1.7; max-width: 420px; }
+.btn-cta-large {
+  background: var(--etud-accent); color: var(--etud-dark);
+  font-weight: 700; font-size: 0.9rem; letter-spacing: 0.1em;
+  text-transform: uppercase; padding: 1.1rem 2.5rem;
+  text-decoration: none; border-radius: 2px; white-space: nowrap; cursor: pointer;
+  transition: background 0.3s, transform 0.2s; position: relative; z-index: 1; flex-shrink: 0;
+}
+.btn-cta-large:hover { background: var(--blanc); transform: translateY(-2px); }
+
+/* ============================================================
+   PAGE: CANDIDATURE
+   ============================================================ */
+#page-candidature #candidature-hero {
+  min-height: 46vh;
+  background:
+    radial-gradient(ellipse at 70% 50%, rgba(122,170,82,0.2) 0%, transparent 55%),
+    linear-gradient(148deg, #112a12 0%, #1e4620 60%, #2a5530 100%);
+  display: flex; align-items: flex-end;
+  padding: 9rem 3rem 3.5rem; position: relative; overflow: hidden;
+}
+#page-candidature #candidature-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%237aaa52' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.cand-orb { position: absolute; border-radius: 50%; pointer-events: none; border: 1px solid rgba(122,170,82,0.15); }
+.cand-orb-1 { width: 400px; height: 400px; right: -80px; top: -100px; }
+.cand-orb-2 { width: 240px; height: 240px; right: 80px; top: -20px; border-color: rgba(122,170,82,0.1); }
+#page-candidature .hero-content { position: relative; z-index: 2; max-width: 700px; }
+.breadcrumb { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(200,221,180,0.55); margin-bottom: 1.2rem; }
+.breadcrumb a { color: rgba(200,221,180,0.55); text-decoration: none; transition: color 0.2s; cursor: pointer; }
+.breadcrumb a:hover { color: var(--vert-pale); }
+.breadcrumb span { color: var(--vert-clair); }
+#page-candidature .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 4rem); color: var(--blanc); line-height: 1.08; margin-bottom: 0.8rem; animation: fadeUp 0.7s ease both; }
+#page-candidature .hero-title em { color: var(--etud-accent); font-style: italic; }
+#page-candidature .hero-subtitle { font-size: 1.1rem; color: rgba(255,255,255,0.65); font-weight: 300; line-height: 1.72; max-width: 520px; animation: fadeUp 0.7s 0.15s ease both; }
+/* Main layout */
+.main-layout { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 420px; gap: 4rem; padding: 5rem 3rem 6rem; align-items: start; }
+/* Steps */
+.steps-block h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--texte); line-height: 1.2; margin-bottom: 0.6rem; }
+.steps-block .lead { font-size: 1rem; color: var(--texte-doux); font-weight: 300; line-height: 1.75; margin-bottom: 2.5rem; max-width: 480px; }
+.steps-list { display: flex; flex-direction: column; gap: 0; margin-bottom: 3rem; }
+.step-item { display: flex; gap: 1.5rem; padding-bottom: 2rem; position: relative; }
+.step-item:not(:last-child)::after { content: ''; position: absolute; left: 19px; top: 44px; width: 2px; bottom: 0; background: linear-gradient(to bottom, var(--etud-accent), rgba(122,170,82,0.1)); }
+.step-circle { width: 40px; height: 40px; border-radius: 50%; background: var(--vert-fonce); border: 2px solid var(--etud-accent); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--etud-accent); flex-shrink: 0; }
+.step-item h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--texte); margin-bottom: 0.4rem; margin-top: 6px; }
+.step-item p { font-size: 0.95rem; color: var(--texte-doux); line-height: 1.65; font-weight: 300; }
+/* Info box */
+.info-box { background: var(--blanc); border-radius: 8px; padding: 2rem; border: 1px solid rgba(122,170,82,0.2); box-shadow: 0 2px 20px rgba(30,70,32,0.06); }
+.info-box h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--texte); margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--etud-bg); }
+.info-row { display: flex; align-items: flex-start; gap: 0.8rem; padding: 0.7rem 0; border-bottom: 1px solid var(--etud-bg); font-size: 0.93rem; }
+.info-row:last-child { border-bottom: none; }
+.info-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+.info-row strong { color: var(--texte); font-weight: 500; display: block; font-size: 0.85rem; }
+.info-row span { color: var(--texte-doux); font-weight: 300; }
+/* Form */
+.form-card { background: var(--blanc); border-radius: 10px; border: 1px solid rgba(122,170,82,0.2); box-shadow: 0 8px 40px rgba(30,70,32,0.1); overflow: hidden; position: sticky; top: 84px; }
+.form-card-header { background: var(--vert-fonce); padding: 2rem 2rem 1.8rem; border-bottom: 3px solid var(--etud-accent); }
+.form-card-header h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--blanc); margin-bottom: 0.4rem; }
+.form-card-header p { font-size: 0.88rem; color: rgba(200,221,180,0.65); font-weight: 300; line-height: 1.6; }
+.form-card-body { padding: 2rem; }
+.form-row { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.1rem; }
+.form-row label { font-size: 0.8rem; font-weight: 500; color: var(--texte); letter-spacing: 0.04em; text-transform: uppercase; }
+.form-row input, .form-row select, .form-row textarea {
+  background: var(--etud-bg); border: 1px solid rgba(122,170,82,0.25);
+  border-radius: 4px; padding: 0.75rem 1rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem; color: var(--texte);
+  transition: border-color 0.2s, box-shadow 0.2s; outline: none; width: 100%;
+}
+.form-row input:focus, .form-row select:focus, .form-row textarea:focus { border-color: var(--etud-accent); box-shadow: 0 0 0 3px rgba(122,170,82,0.12); }
+.form-row textarea { resize: vertical; min-height: 90px; }
+.form-divider { height: 1px; background: var(--etud-bg); margin: 0.8rem 0 1.1rem; }
+.btn-submit {
+  width: 100%; background: var(--vert-fonce); color: var(--blanc);
+  border: none; border-radius: 4px; padding: 1rem;
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+  transition: background 0.3s, transform 0.2s; margin-bottom: 1rem;
+}
+.btn-submit:hover { background: var(--vert-moyen); transform: translateY(-1px); }
+.form-legal { font-size: 0.75rem; color: rgba(74,94,66,0.55); line-height: 1.55; text-align: center; }
+.success-state { display: none; flex-direction: column; align-items: center; text-align: center; padding: 3rem 2rem; gap: 1rem; }
+.success-icon { font-size: 3rem; }
+.success-state h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--vert-fonce); }
+.success-state p { font-size: 0.95rem; color: var(--texte-doux); line-height: 1.65; font-weight: 300; max-width: 300px; }
+.success-state a { color: var(--vert-moyen); font-size: 0.9rem; text-decoration: none; font-weight: 500; cursor: pointer; }
+.success-state a:hover { color: var(--vert-fonce); }
+
+/* ============================================================
+   PAGE: ÉQUIPE (qui-sommes-nous)
+   ============================================================ */
+#page-equipe #equipe-hero {
+  min-height: 52vh;
+  background:
+    radial-gradient(ellipse at 80% 30%, rgba(196,154,108,0.2) 0%, transparent 52%),
+    radial-gradient(ellipse at 10% 90%, rgba(122,170,82,0.15) 0%, transparent 50%),
+    linear-gradient(150deg, #1a3012 0%, #2a4e1e 45%, #3d2a0a 100%);
+  display: flex; align-items: flex-end;
+  padding: 9rem 3rem 4rem; position: relative; overflow: hidden;
+}
+#page-equipe #equipe-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.018'%3E%3Cpath d='M40 0L80 40L40 80L0 40z'/%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+.hero-ring { position: absolute; border-radius: 50%; pointer-events: none; border: 1px solid rgba(196,154,108,0.18); }
+.hero-ring-1 { width: 550px; height: 550px; right: -120px; top: -160px; }
+.hero-ring-2 { width: 320px; height: 320px; right: 60px; top: -40px; border-color: rgba(196,154,108,0.1); }
+#page-equipe .hero-content { position: relative; z-index: 2; max-width: 680px; }
+#page-equipe .hero-eyebrow { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(196,154,108,0.2); border: 1px solid rgba(196,154,108,0.4); color: var(--marron-clair); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 2px; margin-bottom: 1.8rem; animation: fadeUp 0.7s ease both; }
+#page-equipe .hero-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 6.5vw, 5rem); color: var(--blanc); line-height: 1.04; margin-bottom: 0.8rem; animation: fadeUp 0.7s 0.12s ease both; }
+#page-equipe .hero-title em { color: var(--marron-clair); font-style: italic; }
+#page-equipe .hero-subtitle { font-size: 1.15rem; color: rgba(255,255,255,0.7); font-weight: 300; line-height: 1.78; max-width: 540px; animation: fadeUp 0.7s 0.24s ease both; }
+/* Intro */
+#intro { background: var(--creme); padding: 6rem 3rem; }
+.intro-wrap { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 3px 1fr; gap: 0 3rem; }
+.intro-line { background: linear-gradient(to bottom, var(--vert-fonce), var(--marron-clair), transparent); border-radius: 2px; }
+.intro-label { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--marron); margin-bottom: 0.8rem; }
+.intro-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); line-height: 1.2; margin-bottom: 1.5rem; }
+.intro-title span { color: var(--vert-moyen); }
+.intro-body { font-size: 1.05rem; color: var(--texte-doux); font-weight: 300; line-height: 1.85; max-width: 700px; }
+/* Équipe */
+#equipe { background: var(--creme); padding: 6rem 3rem; }
+.equipe-wrap { max-width: 1100px; margin: 0 auto; }
+.equipe-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 3rem; }
+.equipe-label { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--marron); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
+.equipe-label::before { content: ''; display: block; width: 24px; height: 1px; background: currentColor; }
+.equipe-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; }
+.equipe-title span { color: var(--vert-moyen); }
+.equipe-count { font-family: 'Playfair Display', serif; font-size: 6rem; color: rgba(30,70,32,0.08); line-height: 1; font-weight: 700; }
+.membres-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem; }
+.membre-card { background: var(--blanc); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 24px rgba(30,46,20,0.07); transition: transform 0.3s, box-shadow 0.3s; border-top: 3px solid transparent; }
+.membre-card:hover { transform: translateY(-5px); box-shadow: 0 14px 44px rgba(30,46,20,0.13); border-top-color: var(--vert-clair); }
+.membre-photo-static {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.membre-photo-wrap { width: 100%; aspect-ratio: 1; position: relative; overflow: hidden; }
+.membre-photo-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, var(--vert-xpale) 0%, var(--marron-pale) 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.4rem; cursor: pointer; position: relative; transition: background 0.3s; }
+.membre-photo-placeholder:hover { background: linear-gradient(135deg, var(--vert-pale) 0%, #e8d0b0 100%); }
+.membre-photo-placeholder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.placeholder-icon { font-size: 3rem; opacity: 0.4; }
+.placeholder-hint { font-size: 0.72rem; color: var(--texte-doux); opacity: 0.6; letter-spacing: 0.05em; }
+.photo-upload-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.photo-badge { position: absolute; bottom: 0.5rem; right: 0.5rem; background: rgba(30,70,32,0.7); color: var(--vert-pale); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.5rem; border-radius: 2px; }
+.membre-body { padding: 1.5rem; }
+.membre-role { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--marron); margin-bottom: 0.3rem; }
+.membre-nom { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--texte); margin-bottom: 0.6rem; }
+.membre-description { font-size: 0.91rem; color: var(--texte-doux); line-height: 1.65; font-weight: 300; }
+/* Valeurs */
+#valeurs { background: var(--vert-fonce); padding: 6rem 3rem; }
+#valeurs .section-label { color: rgba(200,221,180,0.65); }
+#valeurs .section-title { color: var(--blanc); }
+#valeurs .section-title span { color: var(--vert-clair); }
+#valeurs .section-intro { color: rgba(255,255,255,0.6); }
+.valeurs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 380px)); gap: 1.2rem; justify-content: center; }
+.valeur-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(122,170,82,0.18); border-radius: 6px; padding: 2rem; transition: background 0.3s, border-color 0.3s; }
+.valeur-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(122,170,82,0.4); }
+.valeur-icon { font-size: 2rem; margin-bottom: 1rem; }
+.valeur-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--vert-clair); margin-bottom: 0.5rem; }
+.valeur-card p { font-size: 0.93rem; color: rgba(255,255,255,0.65); line-height: 1.68; font-weight: 300; }
+/* CTA Bas */
+#cta-bas { background: var(--marron-pale); padding: 4rem 3rem; position: relative; }
+#cta-bas::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(--vert-fonce), var(--vert-clair), var(--marron)); }
+.cta-bas-wrap { max-width: 800px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.cta-bas-text h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.5rem, 3vw, 2.1rem); color: var(--texte); margin-bottom: 0.5rem; line-height: 1.2; }
+.cta-bas-text p { font-size: 1rem; color: var(--texte-doux); font-weight: 300; line-height: 1.7; }
+.cta-bas-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn-marron { background: var(--marron); color: var(--blanc); font-weight: 700; font-size: 0.84rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.95rem 2rem; text-decoration: none; border-radius: 2px; cursor: pointer; transition: background 0.3s, transform 0.2s; }
+.btn-marron:hover { background: var(--vert-fonce); transform: translateY(-2px); }
+.btn-outline-marron { border: 1px solid rgba(122,75,34,0.35); color: var(--marron); font-size: 0.84rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.9rem 1.8rem; text-decoration: none; border-radius: 2px; cursor: pointer; transition: border-color 0.3s, color 0.3s; }
+.btn-outline-marron:hover { border-color: var(--marron); color: var(--vert-fonce); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  .nav-tabs, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+  #page-concept #concept-hero,
+  #page-communes #communes-hero,
+  #page-etudiants #etudiants-hero { padding: 7rem 1.5rem 3.5rem; }
+  #page-candidature #candidature-hero,
+  #page-equipe #equipe-hero { padding: 8rem 1.5rem 3rem; }
+  .problem-grid, .concept-grid, .eco-layout { grid-template-columns: 1fr; }
+  .chiffres-grid { grid-template-columns: 1fr; }
+  .chiffre-item { border-right: none; border-bottom: 1px solid rgba(122,170,82,0.15); }
+  .chiffre-item:last-child { border-bottom: none; }
+  .atouts-grid, .modele-layout, .contact-cards { grid-template-columns: 1fr; }
+  .tarifs-layout, .bienetre-layout { grid-template-columns: 1fr; }
+  .vie-grid { grid-template-columns: 1fr; }
+  .membres-grid { grid-template-columns: repeat(2, 1fr); }
+  .valeurs-grid { grid-template-columns: 1fr; }
+  section { padding: 4rem 1.5rem; }
+  #intro, #equipe { padding-left: 1.5rem; padding-right: 1.5rem; }
+  #chiffres { padding: 3rem 1.5rem; }
+  #cta-candidature { padding: 3rem 1.5rem; }
+  .cta-candidature-inner { padding: 2.5rem 2rem; flex-direction: column; align-items: flex-start; }
+  .main-layout { grid-template-columns: 1fr; padding: 3rem 1.5rem 4rem; }
+  .form-card { position: static; }
+  .eco-illustration { display: none; }
+  .eco-layout { grid-template-columns: 1fr; }
+  .cta-bas-wrap { flex-direction: column; align-items: flex-start; }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+  .leaf-deco { display: none; }
+  .equipe-count { display: none; }
+}
+@media (max-width: 580px) {
+  .membres-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION UNIQUE
+     ============================================================ -->
+<header class="site-header">
+  <nav class="nav-top">
+    <a class="nav-logo" data-target="concept">
+      <img src="Logocolibri.png" alt="Logo Cité Colibri" style="width:38px;height:38px;object-fit:contain;">
+      <span class="nav-logo-text">Cité Colibri</span>
+    </a>
+    <ul class="nav-tabs">
+      <li><a data-target="concept" class="active"><span class="tab-icon">🌿</span> Le Concept</a></li>
+      <li><a data-target="communes"><span class="tab-icon">🏛️</span> Pour les Communes</a></li>
+      <li><a data-target="etudiants"><span class="tab-icon">🎓</span> Pour les Étudiants</a></li>
+      <li><a data-target="equipe"><span class="tab-icon">👥</span> Qui sommes-nous ?</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a data-target="communes" data-anchor="contact" class="btn-contact">Nous contacter</a>
+    </div>
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="nav-mobile-menu" id="mobile-menu">
+    <a data-target="concept" class="active">🌿 Le Concept</a>
+    <a data-target="communes">🏛️ Pour les Communes</a>
+    <a data-target="etudiants">🎓 Pour les Étudiants</a>
+    <a data-target="equipe">👥 Qui sommes-nous ?</a>
+    <a data-target="communes" data-anchor="contact">✉️ Nous contacter</a>
+  </div>
+</header>
+
+<!-- ============================================================
+     PAGE: CONCEPT
+     ============================================================ -->
+<div class="page active" id="page-concept">
+
+  <section id="concept-hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">🌿 Hébergement étudiant éco-structurant</div>
+      <h1 class="hero-title">Cité<br><em>Colibri</em></h1>
+      <p class="hero-subtitle">Un micro-village de roulottes en bois pour réinventer le logement étudiant — solidaire, écologique, ancré dans la nature.</p>
+      <div class="hero-actions">
+        <a data-target="etudiants" class="btn-primary">Je suis étudiant·e</a>
+        <a data-target="communes" class="btn-ghost">Je représente une commune</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-bar"></div>
+      <span>Défiler</span>
+    </div>
+  </section>
+
+  
+  <section id="probleme">
+    <div class="section-wrap">
+      <p class="section-label reveal">Le contexte</p>
+      <h2 class="section-title reveal d1">Une crise du logement<br><span>qui attend de nouvelles réponses</span></h2>
+      <p class="section-intro reveal d2">En France, les étudiants cumulent des difficultés de logement et une détresse psychologique croissante. Le modèle dominant d'hébergement ne répond ni à ces attentes ni aux enjeux climatiques.</p>
+      <div class="problem-grid">
+        <div class="problem-card reveal d1">
+          <div class="problem-card-icon">🏘️</div>
+          <h3>Pénurie de logement</h3>
+          <p>Dans toutes les grandes métropoles, les étudiants font face à une offre insuffisante et des loyers qui s'envolent, rendant l'accès à un logement décent de plus en plus difficile.</p>
+        </div>
+        <div class="problem-card reveal d2">
+          <div class="problem-card-icon">💚</div>
+          <h3>Détresse psychologique</h3>
+          <p>Éloignement familial, isolement et angoisse de l'avenir : <span class="stat-pill">60 %</span> des étudiants sont victimes d'éco-anxiété, un mal-être qui s'aggrave chaque année.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="concept-detail">
+    <div class="section-wrap">
+      <p class="section-label reveal">Notre réponse</p>
+      <h2 class="section-title reveal d1">Le concept<br>Cité Colibri</h2>
+      <p class="section-intro reveal d2">Quatre piliers pensés ensemble pour créer un lieu de vie qui réconcilie bien-être étudiant, lien social et responsabilité environnementale.</p>
+      <div class="concept-grid">
+        <div class="concept-card reveal d1">
+          <div class="concept-num">01</div>
+          <h3>Un micro-village solidaire</h3>
+          <p>Être intégré dans un petit groupe de roulottes favorisant la solidarité, la vie collective et le sentiment d'appartenance à une vraie communauté.</p>
+        </div>
+        <div class="concept-card reveal d2">
+          <div class="concept-num">02</div>
+          <h3>Sa propre roulotte en bois</h3>
+          <p>Habiter un cocon chaleureux et apaisant, 100 % bois, fabriqué localement. Un espace intime et ressourçant, conçu pour le bien-être étudiant.</p>
+        </div>
+        <div class="concept-card reveal d3">
+          <div class="concept-num">03</div>
+          <h3>Un cadre éco-responsable</h3>
+          <p>Potager partagé, panneaux photovoltaïques, pompe à chaleur : la Cité Colibri invite à contribuer activement à un environnement durable.</p>
+        </div>
+        <div class="concept-card reveal d4">
+          <div class="concept-num">04</div>
+          <h3>Augmenter l'offre de logement étudiant</h3>
+          <p>En mobilisant des terrains non exploitables autrement grâce à la souplesse d'implantation des roulottes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION : LA CITÉ À PREMIÈRE VUE
+       ============================================================ -->
+  <section id="galerie-concept">
+    <div class="section-wrap">
+      <p class="section-label reveal">Découvrir</p>
+      <h2 class="section-title reveal d1">La Cité<br><span>à première vue</span></h2>
+
+      <div class="galerie-grid">
+
+        <div class="galerie-item reveal d1">
+          <img src="Image1.png" alt="La Cité Colibri — vue 1" class="galerie-img-static" onclick="ouvrirLightbox(1)">
+        </div>
+
+        <div class="galerie-item reveal d2">
+          <img src="Image2.png" alt="La Cité Colibri — vue 2" class="galerie-img-static" onclick="ouvrirLightbox(2)">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <<!-- Lightbox globale -->
+<div class="galerie-lightbox" id="galerie-lightbox" onclick="fermerLightbox()">
+  <button class="lightbox-close" onclick="fermerLightbox()">✕</button>
+  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" onclick="event.stopPropagation(); navLightbox(-1)">&#8592;</button>
+  <img src="" alt="" class="lightbox-img" id="lightbox-img" onclick="event.stopPropagation()">
+  <button class="lightbox-nav lightbox-next" id="lightbox-next" onclick="event.stopPropagation(); navLightbox(1)">&#8594;</button>
+</div>
+
+  <section id="eco">
+    <div class="section-wrap">
+      <div class="eco-layout">
+        <div class="eco-illustration">
+          <svg class="village-svg" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#1a4a1b"/><stop offset="100%" style="stop-color:#4A7C59"/></linearGradient>
+              <linearGradient id="ground" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#7A4B22"/><stop offset="100%" style="stop-color:#4A2C0A"/></linearGradient>
+            </defs>
+            <rect width="400" height="300" fill="url(#sky)"/>
+            <rect y="220" width="400" height="80" fill="url(#ground)"/>
+            <ellipse cx="200" cy="220" rx="220" ry="18" fill="#4A7C59"/>
+            <g opacity="0.9">
+              <rect x="30" y="160" width="8" height="60" fill="#4A2C0A"/><circle cx="34" cy="145" r="28" fill="#2C5F2D"/><circle cx="34" cy="135" r="20" fill="#4A7C59"/>
+              <rect x="355" y="170" width="8" height="50" fill="#4A2C0A"/><circle cx="359" cy="158" r="22" fill="#2C5F2D"/>
+              <rect x="80" y="175" width="6" height="45" fill="#4A2C0A"/><circle cx="83" cy="164" r="16" fill="#3d6e40"/>
+            </g>
+            <g transform="translate(120,155)"><rect x="0" y="25" width="75" height="45" rx="4" fill="#C49A6C"/><rect x="0" y="15" width="75" height="30" rx="8" fill="#7A4B22"/><rect x="10" y="30" width="18" height="22" rx="2" fill="#7aaa52" opacity="0.85"/><rect x="35" y="35" width="12" height="15" rx="1" fill="#D4E8C2" opacity="0.6"/><circle cx="12" cy="70" r="9" fill="#4A2C0A"/><circle cx="12" cy="70" r="5" fill="#7A4B22"/><circle cx="63" cy="70" r="9" fill="#4A2C0A"/><circle cx="63" cy="70" r="5" fill="#7A4B22"/><rect x="55" y="18" width="18" height="10" fill="#7aaa52" opacity="0.7" rx="2"/><line x1="64" y1="18" x2="64" y2="28" stroke="#2C5F2D" stroke-width="0.5"/></g>
+            <g transform="translate(220,160)"><rect x="0" y="25" width="70" height="42" rx="4" fill="#D4A870"/><rect x="0" y="16" width="70" height="28" rx="7" fill="#7A4B22"/><rect x="8" y="30" width="16" height="20" rx="2" fill="#7aaa52" opacity="0.75"/><rect x="30" y="32" width="12" height="15" rx="1" fill="#D4E8C2" opacity="0.6"/><circle cx="10" cy="67" r="8" fill="#4A2C0A"/><circle cx="10" cy="67" r="4.5" fill="#7A4B22"/><circle cx="60" cy="67" r="8" fill="#4A2C0A"/><circle cx="60" cy="67" r="4.5" fill="#7A4B22"/></g>
+            <circle cx="340" cy="52" r="28" fill="rgba(196,154,108,0.18)"/><circle cx="340" cy="52" r="16" fill="rgba(196,154,108,0.32)"/>
+            <g fill="rgba(122,170,82,0.6)"><circle cx="60" cy="40" r="2"/><circle cx="160" cy="25" r="1.5"/><circle cx="280" cy="35" r="2"/><circle cx="100" cy="62" r="1"/><circle cx="240" cy="55" r="1.5"/></g>
+            <rect x="155" y="213" width="90" height="10" rx="2" fill="#4A2C0A" opacity="0.5"/>
+            <g fill="#7aaa52" opacity="0.85"><circle cx="165" cy="213" r="4"/><circle cx="180" cy="211" r="5"/><circle cx="196" cy="213" r="4"/><circle cx="212" cy="210" r="5.5"/><circle cx="228" cy="213" r="4"/><circle cx="238" cy="212" r="3.5"/></g>
+            <text x="200" y="290" text-anchor="middle" fill="rgba(196,154,108,0.75)" font-family="Georgia,serif" font-size="11" font-style="italic">Micro-village de roulottes</text>
+          </svg>
+        </div>
+        <div>
+          <p class="section-label reveal">Engagement durable</p>
+          <h2 class="section-title reveal d1">Un projet<br><span>éco-responsable</span></h2>
+          <div class="eco-items">
+            <div class="eco-item reveal d1">
+              <div class="eco-icon">🌱</div>
+              <div><h3>Zéro artificialisation des sols</h3><p>Les roulottes sont mobiles et réversibles. Aucun béton, aucune emprise définitive — le terrain reste intact et réutilisable.</p></div>
+            </div>
+            <div class="eco-item reveal d2">
+              <div class="eco-icon">🪵</div>
+              <div><h3>Production locale & réemploi</h3><p>Chaque roulotte est fabriquée localement à partir de bois et de matériaux de réemploi, minimisant l'empreinte carbone.</p></div>
+            </div>
+            <div class="eco-item reveal d3">
+              <div class="eco-icon">☀️</div>
+              <div><h3>Énergie renouvelable</h3><p>Panneaux photovoltaïques, batteries virtuelles, pompe à chaleur et potager partagé : le village vise la quasi autonomie énergétique.</p></div>
+            </div>
+            <div class="eco-item reveal d4">
+              <div class="eco-icon">🎓</div>
+              <div><h3>Challenge neutralité carbone</h3><p>Les étudiants participent à un défi collectif pour atteindre la neutralité carbone sur l'année — apprendre en faisant.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-concept -->
+
+<!-- ============================================================
+     PAGE: COMMUNES
+     ============================================================ -->
+<div class="page" id="page-communes">
+
+  <section id="communes-hero">
+    <div class="hero-arc hero-arc-1"></div>
+    <div class="hero-arc hero-arc-2"></div>
+    <div>
+      <div class="hero-badge">🏛️ Partenariat territorial</div>
+      <h1 class="hero-title">Un atout pour<br><em>votre commune</em></h1>
+      <p class="hero-subtitle">Cité Colibri propose un modèle innovant, réplicable et sans béton pour valoriser vos terrains inexploités et accueillir les étudiants de demain.</p>
+      <div class="hero-cta-group">
+        <a data-target="communes" data-anchor="contact" class="btn-commune">Prendre contact</a>
+        <a data-target="communes" data-anchor="atouts" class="btn-outline">Découvrir les atouts</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="atouts">
+    <div class="section-wrap">
+      <p class="section-label reveal">Ce que nous vous apportons</p>
+      <h2 class="section-title reveal d1">Quatre atouts<br><span>concrets pour votre territoire</span></h2>
+      <p class="section-intro reveal d2">Rejoindre Cité Colibri, c'est faire le choix d'un partenariat innovant qui valorise votre commune sur le plan social, environnemental et médiatique.</p>
+      <div class="atouts-grid">
+        <div class="atout-card reveal d1">
+          <div class="atout-icon">🏆</div>
+          <h3>Site pilote à forte visibilité</h3>
+          <p>Votre commune devient la première à accueillir un modèle réplicable et innovant, positionné à la pointe des défis sociétaux et climatiques.</p>
+        </div>
+        <div class="atout-card reveal d2">
+          <div class="atout-icon">✨</div>
+          <h3>Image dynamique & innovante</h3>
+          <p>Affirmez votre engagement : commune accueillante pour les jeunes, soucieuse des enjeux climatiques, ouverte aux nouvelles formes d'habitat.</p>
+        </div>
+        <div class="atout-card reveal d3">
+          <div class="atout-icon">📍</div>
+          <h3>Valoriser un terrain inexploitable</h3>
+          <p>La souplesse d'implantation et la mobilité du concept permettent d'investir des terrains jusqu'ici inutilisés, sans travaux lourds ni engagement définitif.</p>
+        </div>
+        <div class="atout-card reveal d4">
+          <div class="atout-icon">🤝</div>
+          <h3>Gouvernance partagée</h3>
+          <p>La commune peut jouer un rôle consultatif ou actif au sein d'une société à mission dédiée, coconstruisant le projet avec les porteurs et les résidents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="garanties">
+    <div class="section-wrap">
+      <p class="section-label reveal">Nos engagements</p>
+      <h2 class="section-title reveal d1">Des garanties<br>solides pour la commune</h2>
+      <p class="section-intro reveal d2">Nous construisons ce projet dans la transparence et la co-responsabilité. Voici ce que nous nous engageons à respecter.</p>
+      <div class="garanties-list">
+        <div class="garantie-row reveal d1">
+          <div class="garantie-num">01</div>
+          <div class="garantie-content"><h3>Réversibilité totale du site</h3><p>Les roulottes sont mobiles. Le terrain peut être rendu en l'état à tout moment, sans frais de remise en état lourds. Aucune artificialisation des sols.</p></div>
+        </div>
+        <div class="garantie-row reveal d2">
+          <div class="garantie-num">02</div>
+          <div class="garantie-content"><h3>Cadre juridique sécurisé</h3><p>Convention d'occupation temporaire ou bail emphytéotique selon les possibilités, exploitation du site via une société à mission avec un rôle consultatif ou participatif — un montage juridique clair, protecteur pour la collectivité.</p></div>
+        </div>
+        <div class="garantie-row reveal d3">
+          <div class="garantie-num">03</div>
+          <div class="garantie-content"><h3>Gestion locative externalisée</h3><p>La commune n'a pas à gérer les résidents. Cité Colibri assure la sélection, l'accueil, le suivi et la maintenance du village.</p></div>
+        </div>
+        <div class="garantie-row reveal d4">
+          <div class="garantie-num">04</div>
+          <div class="garantie-content"><h3>Intégration paysagère soignée</h3><p>Le micro-village est conçu pour s'intégrer harmonieusement dans son environnement, avec une attention particulière portée à la végétalisation et au cadre visuel.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="modele">
+    <div class="section-wrap">
+      <div class="modele-layout">
+        <div class="modele-text">
+          <p class="section-label reveal">Comment ça fonctionne</p>
+          <h2 class="section-title reveal d1">Un partenariat<br><span>simple, en 4 étapes</span></h2>
+          <p class="section-intro reveal d2">De la première prise de contact à l'ouverture du village, nous prenons en charge chaque étape du projet en coordination avec vous.</p>
+        </div>
+        <div class="modele-visual reveal d2">
+          <h3>Déroulé du partenariat</h3>
+          <div class="modele-step"><div class="step-dot">1</div><p><strong>Prise de contact & diagnostic</strong> — Nous échangeons sur votre terrain, vos attentes et les spécificités locales.</p></div>
+          <div class="modele-step"><div class="step-dot">2</div><p><strong>Étude de faisabilité</strong> — Analyse réglementaire, implantation, capacité d'accueil et modèle économique adapté.</p></div>
+          <div class="modele-step"><div class="step-dot">3</div><p><strong>Signature de la convention</strong> — Mise en place du cadre juridique et lancement des études d'implantation.</p></div>
+          <div class="modele-step"><div class="step-dot">4</div><p><strong>Ouverture du village</strong> — Accueil des premiers résidents, communication locale et suivi partagé.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact-layout">
+      <p class="section-label reveal">Nous contacter</p>
+      <h2 class="section-title reveal d1" style="color:var(--blanc)">Intéressé·e<br>par le projet ?</h2>
+      <p class="contact-subtitle reveal d2">Vous représentez une commune, un bailleur social ou un établissement d'enseignement supérieur ? Contactez les porteurs du projet pour en savoir plus.</p>
+      <div class="contact-cards reveal d3">
+        <div class="contact-card">
+          <div class="contact-name">Maxime Pucheral</div>
+          <div class="contact-links">
+            <a class="contact-link" href="tel:+33637395447"><div class="contact-link-icon">📞</div> 06 37 39 54 47</a>
+            <a class="contact-link" href="mailto:maxime.pucheral@gmail.com"><div class="contact-link-icon">✉️</div> maxime.pucheral@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-name">Jeanne Ermine</div>
+          <div class="contact-links">
+            <a class="contact-link" href="tel:+33632866547"><div class="contact-link-icon">📞</div> 06 32 86 65 47</a>
+            <a class="contact-link" href="mailto:jeanne.ermine@gmail.com"><div class="contact-link-icon">✉️</div> jeanne.ermine@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-communes -->
+
+<!-- ============================================================
+     PAGE: ÉTUDIANTS
+     ============================================================ -->
+<div class="page" id="page-etudiants">
+
+  <section id="etudiants-hero">
+    <div class="leaf-deco leaf-deco-1">🌿</div>
+    <div class="leaf-deco leaf-deco-2">🍃</div>
+    <div>
+      <div class="hero-badge">🎓 Logement étudiant alternatif</div>
+      <h1 class="hero-title">Le logement étudiant<br><em>Autrement</em></h1>
+      <p class="hero-subtitle">Une roulotte en bois dans un village étudiant éco-responsable — un lieu de vie unique, un loyer accessible, un environnement qui prend soin de toi.</p>
+      <div class="hero-cta-group">
+        <a data-target="candidature" class="btn-primary">Candidater maintenant</a>
+        <a data-target="etudiants" data-anchor="tarifs" class="btn-ghost">Voir les tarifs</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tarifs">
+    <div class="section-wrap">
+      <div class="tarifs-layout">
+        <div class="tarif-card reveal d1">
+          <div class="tarif-card-header">
+            <div class="tarif-label">Formule standard</div>
+            <div class="tarif-name">Roulotte individuelle</div>
+            <div class="tarif-prix">
+              <div class="tarif-montant">~450</div>
+              <div class="tarif-unite">€ / mois charges comprises</div>
+            </div>
+          </div>
+          <div class="tarif-body">
+            <ul class="tarif-features">
+              <li>Roulotte individuelle en bois (18–22 m²)</li>
+              <li>Eau, électricité photovoltaïque incluse</li>
+              <li>Wi-Fi haut débit</li>
+              <li>Accès aux espaces partagés (espace coworking, atelier bricolage, salon extérieur)</li>
+              <li>Potager collectif</li>
+              <li>Éligible APL sous conditions</li>
+            </ul>
+            <div class="tarif-note">
+              💡 Avec les APL, le reste à charge peut descendre entre 250 et 350 € selon ta situation.
+            </div>
+          </div>
+        </div>
+        <div>
+          <p class="section-label reveal">Inclus dans le loyer</p>
+          <h3 class="section-title reveal d1" style="font-size:clamp(1.4rem,3vw,2rem)">Tout ce dont<br><span>tu as besoin</span></h3>
+          <div style="display:flex;flex-direction:column;gap:1rem;margin-top:1rem;">
+            <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:var(--etud-bg);border-radius:6px;" class="reveal d1">
+              <span style="font-size:1.5rem;margin-top:2px">🏠</span>
+              <div><strong style="font-size:0.95rem;color:var(--texte)">Ton espace intime</strong><p style="font-size:0.9rem;color:var(--texte-doux);font-weight:300;line-height:1.6;margin-top:2px">Ta roulotte entièrement équipée : lit, bureau, rangements, douche, toilettes et coin cuisine.</p></div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:var(--etud-bg);border-radius:6px;" class="reveal d2">
+              <span style="font-size:1.5rem;margin-top:2px">🌐</span>
+              <div><strong style="font-size:0.95rem;color:var(--texte)">Charges & services</strong><p style="font-size:0.9rem;color:var(--texte-doux);font-weight:300;line-height:1.6;margin-top:2px">Eau, électricité, internet et maintenance inclus. Zéro mauvaise surprise en fin de mois.</p></div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:var(--etud-bg);border-radius:6px;" class="reveal d3">
+              <span style="font-size:1.5rem;margin-top:2px">🌱</span>
+              <div><strong style="font-size:0.95rem;color:var(--texte)">Vie collective incluse</strong><p style="font-size:0.9rem;color:var(--texte-doux);font-weight:300;line-height:1.6;margin-top:2px">Accès au potager partagé, espaces communs et événements du village.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vie">
+    <div class="section-wrap">
+      <p class="section-label reveal">La vie au village</p>
+      <h2 class="section-title reveal d1">Un lieu de vie<br><span>pensé pour toi</span></h2>
+      <p class="section-intro reveal d2">Cité Colibri, c'est plus qu'un logement : un cadre conçu pour bien étudier, bien vivre et s'épanouir.</p>
+      <div class="vie-grid">
+        <div class="vie-card reveal d1"><div class="vie-icon">🍳</div><h3>Espaces partagés</h3><p>Cuisine commune, salon extérieur, zone barbecue et terrasses végétalisées. Des espaces conçus pour se retrouver naturellement.</p></div>
+        <div class="vie-card reveal d2"><div class="vie-icon">📚</div><h3>Calme & concentration</h3><p>Loin de la ville et du bruit, la nature comme cadre de travail. Internet haut débit dans chaque roulotte pour étudier sans compromis.</p></div>
+        <div class="vie-card reveal d3"><div class="vie-icon">🚲</div><h3>Mobilité douce</h3><p>Vélos à disposition, covoiturage organisé et lien avec les transports locaux. Se déplacer sans voiture, c'est possible.</p></div>
+        <div class="vie-card reveal d4"><div class="vie-icon">🐕</div><h3>Animaux acceptés</h3><p>On sait à quel point votre compagnon compte. Les animaux domestiques sont les bienvenus à Cité Colibri, sous conditions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bienetre">
+    <div class="section-wrap">
+      <div class="bienetre-layout">
+        <div>
+          <p class="section-label reveal">Bien-être & nature</p>
+          <h2 class="section-title reveal d1" style="color:var(--blanc)">La nature comme<br>remède au stress</h2>
+          <p class="section-intro reveal d2">L'éco-anxiété, l'isolement, la pression des études : Cité Colibri a été conçu pour y répondre concrètement.</p>
+          <div class="bienetre-items">
+            <div class="bienetre-item reveal d1"><div class="bienetre-icon">🌳</div><div><h3>Immersion dans la nature</h3><p>Vivre entouré de végétation et de calme. La nature apaise le système nerveux et améliore la concentration.</p></div></div>
+            <div class="bienetre-item reveal d2"><div class="bienetre-icon">🫂</div><div><h3>Contre l'isolement</h3><p>La Cité Colibri crée des liens naturels qui brisent la solitude sans supprimer l'intimité.</p></div></div>
+            <div class="bienetre-item reveal d3"><div class="bienetre-icon">🥕</div><div><h3>Manger ce qu'on cultive</h3><p>Le potager partagé invite à ralentir, à mettre les mains dans la terre et à se reconnecter au vivant.</p></div></div>
+          </div>
+        </div>
+        <div class="reveal d2">
+          <div class="challenge-box">
+            <div class="challenge-box-icon">🎯</div>
+            <div><h4>Challenge neutralité carbone</h4><p>Etre actif, meilleur moyen de lutter contre l'éco-anxiété : telle est la morale du Colibri. Chaque résident participe à un défi collectif pour atteindre la neutralité carbone sur l'année. Apprendre en faisant, ensemble, avec des outils et un accompagnement dédiés.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="cta-candidature">
+    <div class="cta-candidature-inner reveal">
+      <div class="cta-text">
+        <div class="cta-eyebrow">Rejoindre le village</div>
+        <h2>Prêt·e à candidater ?</h2>
+        <p>Quelques minutes suffisent pour exprimer ton intérêt. L'équipe te recontacte sous 48h pour échanger sur le projet.</p>
+      </div>
+      <a data-target="candidature" class="btn-cta-large">Exprimer mon intérêt →</a>
+    </div>
+  </div>
+
+</div><!-- /page-etudiants -->
+
+<!-- ============================================================
+     PAGE: CANDIDATURE
+     ============================================================ -->
+<div class="page" id="page-candidature">
+
+  <section id="candidature-hero">
+    <div class="cand-orb cand-orb-1"></div>
+    <div class="cand-orb cand-orb-2"></div>
+    <div class="hero-content">
+      <div class="breadcrumb">
+        <a data-target="etudiants">Pour les étudiants</a>
+        <span style="color:rgba(200,221,180,0.55)">›</span>
+        <span>Candidature</span>
+      </div>
+      <h1 class="hero-title">Exprimer<br><em>mon intérêt</em></h1>
+      <p class="hero-subtitle">Remplis ce formulaire en quelques minutes — l'équipe Cité Colibri te recontacte sous 48h pour échanger sur le projet et répondre à tes questions.</p>
+    </div>
+  </section>
+
+  <div class="main-layout">
+    <div>
+      <div class="steps-block reveal">
+        <h2>Comment ça<br>se passe ensuite ?</h2>
+        <p class="lead">Le processus de candidature est simple et bienveillant. L'objectif : s'assurer que le projet te correspond et que tu corresponds au projet.</p>
+        <div class="steps-list">
+          <div class="step-item"><div class="step-circle">1</div><div><h3>Tu envoies le formulaire</h3><p>Quelques infos sur toi, ta situation étudiante et ta motivation à rejoindre la Cité Colibri.</p></div></div>
+          <div class="step-item"><div class="step-circle">2</div><div><h3>On te recontacte sous 48h</h3><p>Un membre de l'équipe t'appelle ou t'écrit pour faire connaissance et répondre à tes questions.</p></div></div>
+          <div class="step-item"><div class="step-circle">3</div><div><h3>Première rencontre</h3><p>Un court échange (en visio ou sur site) pour aller plus loin et visiter le village si possible.</p></div></div>
+          <div class="step-item"><div class="step-circle">4</div><div><h3>Validation & emménagement</h3><p>Vérification des justificatifs, signature du bail et bienvenue dans la communauté Cité Colibri !</p></div></div>
+        </div>
+      </div>
+      <div class="info-box reveal d1">
+        <h3>Infos pratiques</h3>
+        <div class="info-row"><div class="info-icon">📍</div><div><strong>Localisation</strong><span>Île-de-France — site pilote en cours de finalisation</span></div></div>
+        <div class="info-row"><div class="info-icon">💶</div><div><strong>Loyer</strong><span>~450 € / mois charges comprises · Éligible APL</span></div></div>
+        <div class="info-row"><div class="info-icon">📐</div><div><strong>Surface</strong><span>18–22 m² par roulotte individuelle</span></div></div>
+        <div class="info-row"><div class="info-icon">🗓️</div><div><strong>Ouverture prévue</strong><span>Annoncée prochainement</span></div></div>
+        <div class="info-row"><div class="info-icon">📞</div><div><strong>Questions ?</strong><span>Maxime · 06 37 39 54 47</span></div></div>
+      </div>
+    </div>
+
+    <div class="form-card reveal d1">
+      <div class="form-card-header">
+        <h2>Exprimer mon intérêt</h2>
+        <p>Remplis ce formulaire, nous te recontactons sous 48h.</p>
+      </div>
+      <div class="form-card-body" id="form-body">
+        <div class="form-row"><label>Prénom & Nom *</label><input type="text" id="f-nom" placeholder="Marie Dupont"></div>
+        <div class="form-row"><label>Email *</label><input type="email" id="f-email" placeholder="marie@universite.fr"></div>
+        <div class="form-row"><label>Téléphone</label><input type="tel" id="f-tel" placeholder="06 XX XX XX XX"></div>
+        <div class="form-divider"></div>
+        <div class="form-row"><label>Établissement & formation *</label><input type="text" id="f-etab" placeholder="Université Paris-Saclay, Licence 3 Biologie"></div>
+                <div class="form-divider"></div>
+        <div class="form-row"><label>Pourquoi Cité Colibri ? (optionnel)</label><textarea id="f-motiv" placeholder="Ce qui vous attire dans le projet, vos questions, votre situation actuelle…"></textarea></div>
+        <button class="btn-submit" id="submit-btn">Envoyer ma candidature →</button>
+        <p class="form-legal">En soumettant ce formulaire, vous acceptez d'être recontacté·e par l'équipe Cité Colibri. Aucune donnée n'est transmise à des tiers.</p>
+      </div>
+      <div class="success-state" id="success-state">
+        <div class="success-icon">🌿</div>
+        <h3>Message envoyé !</h3>
+        <p>Merci pour ton intérêt. L'équipe Cité Colibri te recontactera sous 48h pour échanger sur le projet.</p>
+        <a data-target="etudiants">← Retour à la page étudiants</a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-candidature -->
+
+<!-- ============================================================
+     PAGE: ÉQUIPE
+     ============================================================ -->
+<div class="page" id="page-equipe">
+
+  <section id="equipe-hero">
+    <div class="hero-ring hero-ring-1"></div>
+    <div class="hero-ring hero-ring-2"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">👥 Le projet & l'équipe</div>
+      <h1 class="hero-title">Un projet<br><em>Collaboratif</em></h1>
+      <p class="hero-subtitle">Cité Colibri est né de la rencontre de six expertises complémentaires, rassemblées autour d'une même conviction : le logement étudiant peut et doit être réinventé.</p>
+    </div>
+  </section>
+
+  <section id="intro">
+    <div class="intro-wrap reveal">
+      <div class="intro-line"></div>
+      <div class="intro-text">
+        <p class="intro-label">Notre histoire</p>
+        <h2 class="intro-title">Un projet <span>né d'une famille</span><br>aux compétences multiples</h2>
+        <p class="intro-body">Cité Colibri n'est pas sorti d'un cabinet de conseil ni d'une startup. Il est né d'une famille qui a voulu <strong>mettre ses savoir-faire au service d'un projet utile</strong> — pour les étudiants, pour les communes, pour la planète.<br><br>Du bureau d'études bois à l'ébénisterie d'art, du terrain technique à la vision académique, chaque membre de l'équipe apporte une brique essentielle à la construction — au sens propre comme au figuré — de ce village.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipe">
+    <div class="equipe-wrap">
+      <div class="equipe-header reveal">
+        <div class="equipe-header-left">
+          <p class="equipe-label">Les porteurs du projet</p>
+          <h2 class="equipe-title">Six expertises,<br><span>une vision commune</span></h2>
+        </div>
+        <div class="equipe-count">6</div>
+      </div>
+      <div class="membres-grid">
+        <div class="membre-card reveal d1">
+          <div class="membre-photo-wrap"><img src="Image2.jpeg" alt="Maxime Pucheral" class="membre-photo-static"></div>
+          <div class="membre-body"><p class="membre-role">Responsable bureau d'études</p><h3 class="membre-nom">Maxime Pucheral</h3><p class="membre-description">Spécialiste en construction bois, il pilote la conception technique des roulottes — structure, matériaux, intégration paysagère.</p></div>
+        </div>
+        <div class="membre-card reveal d2">
+          <div class="membre-photo-wrap"><img src="Image4.jpg" alt="Jeanne Ermine" class="membre-photo-static"></div>
+          <div class="membre-body"><p class="membre-role">Ébéniste — École Boulle</p><h3 class="membre-nom">Jeanne Ermine</h3><p class="membre-description">Formée à l'excellence artisanale à l'École Boulle, elle conçoit les aménagements intérieurs des roulottes avec un soin particulier pour la qualité et la sobriété du mobilier bois.</p></div>
+        </div>
+        <div class="membre-card reveal d3">
+          <div class="membre-photo-wrap"><img src="image1.jpeg" alt="Félix Pucheral" class="membre-photo-static"></div>
+          <div class="membre-body"><p class="membre-role">Technicien supérieur — École EMC</p><h3 class="membre-nom">Félix Pucheral</h3><p class="membre-description">Diplômé de l'EMC, il coordonne les aspects opérationnels et le suivi de chantier des installations. Il assure la partie réseau électrique/informatique.</p></div>
+        </div>
+        <div class="membre-card reveal d4">
+          <div class="membre-photo-wrap"><img src="Image3.jpg" alt="César Pucheral" class="membre-photo-static"></div>
+          <div class="membre-body"><p class="membre-role">Étudiant UPEC — Business development</p><h3 class="membre-nom">César Pucheral</h3><p class="membre-description">Étudiant en gestion à l'UPEC, il pilote le développement commercial du projet : partenariats, relations institutionnelles et stratégie de déploiement.</p></div>
+        </div>
+        <div class="membre-card reveal d5">
+          <div class="membre-photo-wrap"><img src="Photo_Philippe_Pucheral.jpg" alt="Philippe Pucheral" class="membre-photo-static"></div>
+          <div class="membre-body"><p class="membre-role">Professeur des universités — Fraîchement retraité</p><h3 class="membre-nom">Philippe Pucheral</h3><p class="membre-description">Fort de sa carrière académique, il apporte sa connaissance du monde étudiant et de ses attentes, ainsi que sa passion personnelle pour les technologies liées à la transition énergétique.</p></div>
+        </div>
+        <div class="membre-card reveal d6">
+          <div class="membre-photo-wrap"><img src="Photo6.png" alt="Fabienne Pucheral" class="membre-photo-static"></div>
+          <div class="membre-body"><p class="membre-role">Journaliste — Retraitée</p><h3 class="membre-nom">Fabienne Pucheral</h3><p class="membre-description">Ancienne journaliste, elle assure la communication du projet, la rédaction des supports et les relations presse — avec le regard affûté de quelqu'un qui sait raconter une histoire.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="valeurs">
+    <div class="section-wrap">
+      <p class="section-label reveal">Ce qui nous anime</p>
+      <h2 class="section-title reveal d1">Nos valeurs,<br><span>notre boussole</span></h2>
+      <p class="section-intro reveal d2" style="color:rgba(255,255,255,0.6)">Deux convictions profondes qui guident chaque décision du projet, de la conception à l'accueil des résidents.</p>
+      <div class="valeurs-grid">
+        <div class="valeur-card reveal d1"><div class="valeur-icon">🌿</div><h3>Responsabilité écologique</h3><p>Construire sans bétonner, produire localement, vivre en conscience de son impact — l'environnement est au cœur de chaque choix de conception.</p></div>
+        <div class="valeur-card reveal d2"><div class="valeur-icon">🤝</div><h3>Solidarité & lien social</h3><p>Le village n'est pas qu'une résidence. Chaque aménagement favorise les rencontres, l'entraide et le sentiment d'appartenance.</p></div>
+     
+    </div>
+  </section>
+
+  <section id="cta-bas">
+    <div class="cta-bas-wrap">
+      <div class="cta-bas-text reveal">
+        <h2>Envie d'en savoir plus<br>ou de nous rejoindre ?</h2>
+        <p>Que vous soyez commune, bailleur, établissement d'enseignement ou futur·e résident·e — nous sommes là.</p>
+      </div>
+      <div class="cta-bas-btns reveal d1">
+        <a data-target="communes" data-anchor="contact" class="btn-marron">Nous contacter</a>
+        <a data-target="candidature" class="btn-outline-marron">Candidater</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-equipe -->
+
+<!-- ============================================================
+     FOOTER UNIQUE
+     ============================================================ -->
+<footer>
+  <div>
+    <div class="footer-brand">🌿 Cité Colibri</div>
+    <div class="footer-tagline">Hébergement étudiant éco-structurant</div>
+  </div>
+  <div class="footer-links">
+    <a data-target="concept">Le Concept</a>
+    <a data-target="communes">Pour les Communes</a>
+    <a data-target="etudiants">Pour les Étudiants</a>
+    <a data-target="equipe">Qui sommes-nous ?</a>
+    <a data-target="communes" data-anchor="contact">Contact</a>
+  </div>
+</footer>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+  // ---- Titres par page ----
+  const PAGE_TITLES = {
+    concept:     'Cité Colibri — Le Concept',
+    communes:    'Cité Colibri — Pour les Communes',
+    etudiants:   'Cité Colibri — Pour les Étudiants',
+    candidature: 'Cité Colibri — Exprimer mon intérêt',
+    equipe:      'Cité Colibri — Qui sommes-nous ?',
+  };
+
+  // ---- Observer pour les animations reveal ----
+  let revealObserver = null;
+
+  function initReveal(container) {
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.08 });
+    container.querySelectorAll('.reveal').forEach(el => {
+      el.classList.remove('visible');
+      revealObserver.observe(el);
+    });
+  }
+
+  // ---- Changer de page ----
+  function showPage(pageId, anchor) {
+    if (!document.getElementById('page-' + pageId)) return;
+
+    // Masquer toutes les pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+    // Afficher la page cible
+    const page = document.getElementById('page-' + pageId);
+    page.classList.add('active');
+
+    // Mettre à jour les onglets actifs (desktop + mobile)
+    document.querySelectorAll('[data-target]').forEach(el => {
+      const isActive = el.dataset.target === pageId && !el.dataset.anchor;
+      el.classList.toggle('active', isActive);
+    });
+
+    // Titre
+    document.title = PAGE_TITLES[pageId] || 'Cité Colibri';
+
+    // Scroll
+    if (anchor) {
+      // Aller vers l'ancre après un court délai (le temps que la page s'affiche)
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const el = document.getElementById(anchor);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 80);
+      });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // Fermer le menu mobile
+    document.getElementById('mobile-menu').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('open');
+
+    // Déclencher les animations reveal
+    initReveal(page);
+
+    // Mettre à jour le hash URL
+    history.pushState(null, '', '#' + pageId + (anchor ? '/' + anchor : ''));
+  }
+
+  // ---- Gestion des clics (délégation) ----
+  document.addEventListener('click', function(e) {
+    const el = e.target.closest('[data-target]');
+    if (!el) return;
+    e.preventDefault();
+    showPage(el.dataset.target, el.dataset.anchor || null);
+  });
+
+  // ---- Hamburger ----
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+  });
+
+  // ---- Formulaire candidature ----
+  const submitBtn = document.getElementById('submit-btn');
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      const nom   = document.getElementById('f-nom').value.trim();
+      const email = document.getElementById('f-email').value.trim();
+      const etab  = document.getElementById('f-etab').value.trim();
+
+      const fields = [
+        { el: document.getElementById('f-nom'),   val: nom },
+        { el: document.getElementById('f-email'), val: email },
+        { el: document.getElementById('f-etab'),  val: etab },
+      ];
+      let hasError = false;
+      fields.forEach(({ el, val }) => {
+        if (!val) {
+          el.style.borderColor = '#c0392b';
+          el.addEventListener('input', () => el.style.borderColor = '', { once: true });
+          hasError = true;
+        }
+      });
+      if (hasError) return;
+
+      document.getElementById('form-body').style.display = 'none';
+      const success = document.getElementById('success-state');
+      success.style.display = 'flex';
+    });
+  }
+
+  // ---- Prévisualisation photos équipe ----
+  function previewPhoto(input, imgId, wrapId) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img  = document.getElementById(imgId);
+      const wrap = document.getElementById(wrapId);
+      img.src = e.target.result;
+      img.style.display = 'block';
+      wrap.querySelectorAll('.placeholder-icon, .placeholder-hint').forEach(el => el.style.display = 'none');
+      wrap.querySelector('.photo-badge').textContent = '✓ Photo ajoutée';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // ---- Init depuis le hash URL ----
+  function initFromHash() {
+    const hash = location.hash.replace('#', '');
+    const parts = hash.split('/');
+    const pageId = parts[0];
+    const anchor = parts[1] || null;
+    const valid = ['concept', 'communes', 'etudiants', 'candidature', 'equipe'];
+    if (pageId && valid.includes(pageId)) {
+      showPage(pageId, anchor);
+    } else {
+      // Page par défaut
+      initReveal(document.getElementById('page-concept'));
+    }
+  }
+
+
+  // ---- Galerie — La Cité à première vue ----
+  const galeriePhotos = {
+    1: 'Image1.png',
+    2: 'Image2.png'
+  };
+
+  // Lightbox
+  let lightboxCurrent = 1;
+
+  function ouvrirLightbox(num) {
+    lightboxCurrent = num;
+    const lb = document.getElementById('galerie-lightbox');
+    document.getElementById('lightbox-img').src = galeriePhotos[num];
+    lb.classList.add('open');
+    updateLightboxNav();
+    document.addEventListener('keydown', lightboxKeyHandler);
+  }
+
+  function fermerLightbox() {
+    document.getElementById('galerie-lightbox').classList.remove('open');
+    document.removeEventListener('keydown', lightboxKeyHandler);
+  }
+
+  function navLightbox(dir) {
+    const next = lightboxCurrent + dir;
+    if (next < 1 || next > 2) return;
+    lightboxCurrent = next;
+    const img = document.getElementById('lightbox-img');
+    img.style.opacity = '0';
+    setTimeout(() => { img.src = galeriePhotos[lightboxCurrent]; img.style.opacity = '1'; }, 120);
+    updateLightboxNav();
+  }
+
+  function updateLightboxNav() {
+    document.getElementById('lightbox-prev').classList.toggle('hidden', lightboxCurrent === 1);
+    document.getElementById('lightbox-next').classList.toggle('hidden', lightboxCurrent === 2);
+  }
+
+  function lightboxKeyHandler(e) {
+    if (e.key === 'Escape') fermerLightbox();
+    if (e.key === 'ArrowLeft') navLightbox(-1);
+    if (e.key === 'ArrowRight') navLightbox(1);
+  }
+
+  window.ouvrirLightbox = ouvrirLightbox;
+  window.fermerLightbox = fermerLightbox;
+  window.navLightbox = navLightbox;
+
+function ouvrirLightboxLogo() {
+  const lb = document.getElementById('galerie-lightbox');
+  document.getElementById('lightbox-img').src = 'Logocolibri.png';
+  document.getElementById('lightbox-prev').classList.add('hidden');
+  document.getElementById('lightbox-next').classList.add('hidden');
+  lb.classList.add('open');
+  document.addEventListener('keydown', lightboxKeyHandler);
+}
+window.ouvrirLightboxLogo = ouvrirLightboxLogo;
+
+  window.addEventListener('popstate', initFromHash);
+  initFromHash();
+</script>
+</body>
+</html>
